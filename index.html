@@ -44,11 +44,11 @@ html:has(body.listing){background:#1f2e10}
 #search:focus,#search.filled{background:transparent;color:#fff;border-color:#fff;cursor:text;outline:none;width:calc(var(--u)*220);min-width:150px;text-align:left}
 #search:focus::placeholder,#search.filled::placeholder{color:rgba(255,255,255,.6)}
 #search::-webkit-search-cancel-button{display:none}
-.title{position:fixed;z-index:30;top:calc(var(--u)*36);left:50%;transform:translateX(-50%);display:flex;margin:0}
-.title span{width:calc(var(--u)*70);height:calc(var(--u)*70);display:grid;place-items:center;font:calc(var(--u)*52)/1 "Obsolete Text",serif;border:var(--sw) solid #fff;margin-left:calc(var(--sw) * -1);background:transparent;transition:border-radius .12s ease-out;user-select:none;padding-top:calc(var(--u)*4)}
+.title{position:fixed;z-index:30;top:round(calc(var(--u)*36),1px);left:0;right:0;display:flex;justify-content:center;margin:0;pointer-events:none}
+.title span{width:calc(var(--u)*70);height:calc(var(--u)*70);width:round(calc(var(--u)*70),1px);height:round(calc(var(--u)*70),1px);pointer-events:auto;display:grid;place-items:center;font:calc(var(--u)*40)/1 "Obsolete Text",serif;border:var(--sw) solid #000;margin-left:calc(var(--sw) * -1);background:#fff;color:#000;transition:border-radius .12s ease-out;user-select:none;padding-top:calc(var(--u)*3)}
 .title span.circle{border-radius:50%}
 .title span.gone{visibility:hidden}
-.banner{position:fixed;z-index:30;left:0;right:0;bottom:0;min-height:calc(var(--u)*49);border:var(--sw) solid #fff;background:transparent;display:grid;place-items:center;text-transform:uppercase;letter-spacing:.1em;font-size:var(--t);margin:0;padding:6px 12px;text-align:center}
+.banner{position:fixed;z-index:30;left:0;right:0;bottom:0;min-height:calc(var(--u)*49);border:var(--sw) solid #000;background:#fff;color:#000;display:grid;place-items:center;text-transform:uppercase;letter-spacing:.1em;font-size:var(--t);margin:0;padding:6px 12px;text-align:center}
 .pop{position:fixed;z-index:31;background:#fff;color:#000;border:var(--sw) solid #000;padding:6px 14px;display:none;max-width:calc(100vw - 42px)}
 .pop.open{display:block}
 .pop button{display:block;width:100%;text-align:left;background:none;border:0;border-top:var(--sw) solid #000;padding:8px 0;text-transform:uppercase;letter-spacing:.1em;font-size:var(--t);cursor:pointer}
