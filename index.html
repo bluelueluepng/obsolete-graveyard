@@ -261,11 +261,20 @@ function tick(){
 }
 function go(){if(!running){running=true;requestAnimationFrame(tick)}}
 
+function wrapWord(x,text,avail){ // returns lines so long names break over 2–3 lines instead of shrinking
+ const W=s=>x.measureText(s).width;const w0=W(text);if(w0<=avail*3.3)return[text];
+ const brk=[];for(let i=1;i<text.length;i++){if(text[i]===' ')brk.push([i,i+1,'']);else if(text[i-1]==='-')brk.push([i,i,''])}
+ if(!brk.length){if(w0<=avail*4.6)return[text];const v='AEIOUY',n=Math.ceil(text.length/10),out=[];let a=0;for(let p=1;p<n;p++){const m=text.length*p/n;let best=Math.round(m),bd=1e9;for(let i=a+3;i<text.length-3;i++){if(v.includes(text[i-1])&&!v.includes(text[i])&&Math.abs(i-m)<bd){bd=Math.abs(i-m);best=i}}out.push(text.slice(a,best)+'-');a=best}out.push(text.slice(a));return out}
+ const cut=(a,b)=>text.slice(a,b).trim();let best=null;
+ for(const[i,j]of brk){const L=[cut(0,i),cut(j)],m=Math.max(...L.map(W));if(!best||m<best.m)best={L,m}}
+ if(best.m>avail*1.15&&brk.length>1)for(let a=0;a<brk.length;a++)for(let b=a+1;b<brk.length;b++){const L=[cut(0,brk[a][0]),cut(brk[a][1],brk[b][0]),cut(brk[b][1])],m=Math.max(...L.map(W))*1.12;if(m<best.m)best={L,m}}
+ return best.L}
 function engrave(text){
  const x=maskX,fam='Obsolete Text';x.clearRect(0,0,TW,TH);
- let size=TH*0.15*1.15;x.font=`400 ${size}px "${fam}"`;const avail=TW*.74,wd=x.measureText(text).width;if(wd>avail)size*=avail/wd;
+ let size=TH*0.15*1.15;x.font=`400 ${size}px "${fam}"`;const avail=TW*.74,lines=wrapWord(x,text,avail);let wd=1;for(const l of lines)wd=Math.max(wd,x.measureText(l).width);if(wd>avail)size*=avail/wd;
+ const lh=1.18,maxB=TH*.5,blk=size*(lines.length-1)*lh+size*.72;if(blk>maxB)size*=maxB/blk;
  x.font=`400 ${size}px "${fam}"`;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
- const cap=x.measureText('H').actualBoundingBoxAscent||size*.7;x.fillText(text,TW/2,TH*.42+cap/2);
+ const cap=x.measureText('H').actualBoundingBoxAscent||size*.7;let y=TH*.42-((lines.length-1)*size*lh+cap)/2+cap;for(const l of lines){x.fillText(l,TW/2,y);y+=size*lh}
  const md=x.getImageData(0,0,TW,TH).data;
  const col=new ImageData(new Uint8ClampedArray(baseImg.data),TW,TH),nrm=new ImageData(new Uint8ClampedArray(nrmBase.data),TW,TH),rm=new ImageData(new Uint8ClampedArray(rmBase.data),TW,TH);
  let x0=TW,y0=TH,x1=-1,y1=-1;for(let yy=0;yy<TH;yy++)for(let xx=0;xx<TW;xx++)if(md[(yy*TW+xx)*4+3]>8){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
