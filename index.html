@@ -98,9 +98,12 @@ body.info #yard{pointer-events:none}
 /* ---------- list ---------- */
 #list{display:none;padding:calc(var(--u)*268) calc(var(--u)*21) 90px}
 body.listing #list{display:block}
-body.listing #yard,body.listing #periodBtn,body.listing .zoom{display:none}
-body.listing .title,body.listing #viewBtn,body.listing #infoBtn{position:absolute}
-body.listing{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) fixed,url(grass-tile.jpg?v=3) 0 0/560px 560px repeat fixed #3d4a22}
+body.listing #yard,body.listing .zoom{display:none}
+/* list: the header and the bottom buttons stay put; only the rows scroll, in the band between them */
+body.listing #list{position:fixed;left:0;right:0;top:calc(var(--u)*36 + round(calc(var(--u)*70),1px) + var(--u)*40);bottom:0;padding:0 calc(var(--u)*21) calc(var(--u)*26 + max(calc(var(--u)*42),30px) + 24px);overflow-y:auto;overscroll-behavior:contain;z-index:1}
+body.listing{min-height:100vh;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) fixed,url(grass-tile.jpg?v=3) 0 0/560px 560px repeat fixed #3d4a22}
+/* list: the grass sits softly blurred behind the rows */
+body.listing::before{content:"";position:fixed;inset:-30px;z-index:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url(grass-tile.jpg?v=3) 0 0/560px 560px repeat #3d4a22;filter:blur(1px)}
 body.listing #list{color:#fff}
 .rows{border-top:var(--sw) solid #fff}
 .r{display:grid;grid-template-columns:23.37% 29.72% minmax(0,1fr) auto;align-items:center;min-height:calc(var(--u)*35);padding:4px 1px;border:0;border-bottom:var(--sw) solid #fff;cursor:pointer;width:100%;background:none;text-align:left;font-size:var(--t);color:#fff}
@@ -196,6 +199,8 @@ body.revisit .spec .credit{padding-bottom:8vw}
 #nextBtn{right:calc(var(--u)*21);top:calc(var(--u)*26);z-index:45}
 #closeBtn{left:calc(var(--u)*21);top:calc(var(--u)*26);z-index:45}
 #detail .title{position:absolute}
+/* phones: the logo drops below the corner buttons so they never overlap */
+@media(max-width:600px){body.listing #list{top:calc(var(--u)*26 + max(calc(var(--u)*42),30px) + 12px + round(calc(var(--u)*70),1px) + 18px)}.title{top:calc(var(--u)*26 + max(calc(var(--u)*42),30px) + 12px)}body.info:not(.revisit) .title{top:round(calc(var(--u)*36),1px)}.spec{padding-top:calc(var(--u)*230 + 40px)}.cols{padding-top:calc(var(--top,calc(var(--u)*160)) + 40px)}}
 .cols{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) var(--sq,minmax(0,707px)) minmax(0,1fr);column-gap:calc(var(--u)*33);padding:var(--top,calc(var(--u)*160)) calc(var(--u)*21) 0;align-items:start}
 .left{display:flex;flex-direction:column;align-self:stretch}
 @media(min-width:901px){.left,.right{height:var(--sq);min-height:0}}
